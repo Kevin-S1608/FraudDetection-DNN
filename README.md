@@ -1,52 +1,56 @@
-# Fraud Detection using Deep Neural Networks
+# 💳 Fraud Detection using Deep Neural Networks 🧠
 
-A machine-learning project that trains a Deep Neural Network (DNN) to classify financial transactions as **legitimate** or **fraudulent**, with a Flask web interface for testing transactions.
+🚀 A machine-learning project that trains a **Deep Neural Network (DNN)** to classify financial transactions as **legitimate** or **fraudulent**, with a **Flask web interface** for testing transactions.
 
-## Project Overview
+---
 
-The project includes two main parts:
+## 🌟 Project Overview
 
-- **Model training and evaluation** — prepares transaction data, scales features, handles class imbalance with class weights, trains a neural network, and evaluates its predictions.
-- **Flask web application** — accepts transaction values through a browser form, applies the saved scaler and model, and displays a prediction with a fraud probability.
+This project brings together two main components:
 
-This is an educational demonstration, not a production financial-fraud detection service.
+- 🧠 **Model Training & Evaluation** — prepares transaction data, scales features, handles class imbalance with class weights, trains a neural network, and evaluates its predictions.
+- 🌐 **Flask Web Application** — accepts transaction values through a browser form, applies the saved scaler and model, and displays a prediction with a fraud probability.
 
-## Technology Stack
+> 🎓 **Note:** This is an educational demonstration, not a production financial-fraud detection service.
 
-- Python
-- TensorFlow / Keras
-- Pandas and NumPy
-- Scikit-learn
-- Flask
-- Joblib
-- Matplotlib
-- HTML and CSS (Jinja template)
+## 🛠️ Tech Stack
 
-## Model Architecture
+| Technology | Purpose |
+|---|---|
+| 🐍 Python | Core programming language |
+| 🧠 TensorFlow / Keras | Deep learning model |
+| 🐼 Pandas & NumPy | Data handling and numerical operations |
+| 📊 Scikit-learn | Preprocessing and model evaluation |
+| 🌐 Flask | Web application |
+| 💾 Joblib | Saving and loading the scaler |
+| 📈 Matplotlib | Confusion matrix visualization |
+| 🎨 HTML & CSS | Web interface (Jinja template) |
+
+## 🧬 Model Architecture
 
 The DNN defined in `fraud_detection.py` contains:
 
 | Layer | Configuration |
 |---|---|
-| Input | Feature count taken from the training data |
-| Hidden layer 1 | 16 neurons, ReLU |
-| Hidden layer 2 | 8 neurons, ReLU |
-| Output | 1 neuron, Sigmoid |
+| 📥 Input | Feature count taken from the training data |
+| ⚙️ Hidden layer 1 | 16 neurons, ReLU |
+| ⚙️ Hidden layer 2 | 8 neurons, ReLU |
+| 📤 Output | 1 neuron, Sigmoid |
 
-The model is compiled with the Adam optimizer and binary cross-entropy loss. Training uses 20 epochs, a batch size of 32, and class weights to address class imbalance.
+⚡ The model is compiled with the **Adam optimizer** and **binary cross-entropy loss**. Training uses **20 epochs**, a **batch size of 32**, and class weights to address class imbalance.
 
-## Workflow
+## 🔄 Project Workflow
 
-1. Load the transaction dataset from `fraud_transactions.csv`.
-2. Separate the input features from the `Class` target.
-3. Split the data into training and testing sets (80/20), using stratification.
-4. Standardize the features with `StandardScaler`.
-5. Calculate class weights for the imbalanced target classes.
-6. Train and evaluate the DNN.
-7. Save the trained model as `fraud_model.keras` and the scaler as `scaler.pkl`.
-8. Run the Flask app to submit transaction values and view predictions.
+1. 📂 Load the transaction dataset from `fraud_transactions.csv`.
+2. 🎯 Separate the input features from the `Class` target.
+3. ✂️ Split the data into training and testing sets (80/20), using stratification.
+4. 📏 Standardize the features with `StandardScaler`.
+5. ⚖️ Calculate class weights for the imbalanced target classes.
+6. 🧠 Train and evaluate the DNN.
+7. 💾 Save the trained model as `fraud_model.keras` and the scaler as `scaler.pkl`.
+8. 🌐 Run the Flask app to submit transaction values and view predictions.
 
-## Repository Structure
+## 📁 Repository Structure
 
 ```text
 FraudDetection-DNN/
@@ -63,9 +67,9 @@ FraudDetection-DNN/
 └── LICENSE
 ```
 
-The trained model and scaler are generated when the training script runs. If they are not already present, train the model before starting the web app.
+📌 The trained model and scaler are generated when the training script runs. If they are not already present, train the model before starting the web app.
 
-## Setup and Run
+## ⚙️ Installation & Setup
 
 Run these commands from the repository root:
 
@@ -74,7 +78,7 @@ cd FraudDetection
 python -m venv .venv
 ```
 
-Activate the virtual environment:
+🔌 **Activate the virtual environment**
 
 **Windows PowerShell**
 ```powershell
@@ -86,55 +90,65 @@ Activate the virtual environment:
 source .venv/bin/activate
 ```
 
-Install the listed dependencies:
+📦 **Install dependencies**
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Train the model and create the saved model/scaler files:
+🏋️ **Train the model** and create the saved model/scaler files:
 
 ```bash
 python fraud_detection.py
 ```
 
-Start the Flask application:
+🚀 **Launch the Flask application**
 
 ```bash
 python app.py
 ```
 
-Then open the local address shown in the Flask terminal output (typically `http://127.0.0.1:5000/`).
+🌍 Then open the local address shown in the Flask terminal output (typically `http://127.0.0.1:5000/`).
 
-## Using the Web App
+## 🖥️ Using the Web App
 
-1. Enter the transaction's Time, Amount, and V1–V6 feature values.
-2. Optionally use the built-in legitimate and fraud sample buttons.
-3. Select **Analyze Transaction**.
-4. Review the predicted class, fraud probability, confidence, and recent in-session transaction history.
+1. ✍️ Enter the transaction's Time, Amount, and V1–V6 feature values.
+2. 🧪 Optionally use the built-in legitimate and fraud sample buttons.
+3. 🔍 Select **Analyze Transaction**.
+4. 📊 Review the predicted class, fraud probability, confidence, and recent in-session transaction history.
 
-The page also displays model metrics, a confusion matrix, and a dataset overview.
+✨ The page also displays model metrics, a confusion matrix, and a dataset overview.
 
-## Reported Evaluation
+## 📊 Reported Evaluation
 
 The web interface currently displays the following evaluation values configured in `app.py`:
 
 | Metric | Displayed value |
 |---|---:|
-| Accuracy | 89.80% |
-| Precision | 15.57% |
-| Recall | 95.00% |
-| F1-score | 26.76% |
+| 🎯 Accuracy | 89.80% |
+| 🔎 Precision | 15.57% |
+| 🚨 Recall | 95.00% |
+| ⚖️ F1-score | 26.76% |
 
-These are the values currently written into the application; they should be checked against a fresh training run before being treated as a current benchmark. In particular, accuracy alone is not sufficient for assessing an imbalanced fraud-detection task.
+⚠️ These are the values currently written into the application; they should be checked against a fresh training run before being treated as a current benchmark. In particular, accuracy alone is not sufficient for assessing an imbalanced fraud-detection task.
 
-## Notes and Limitations
+## ⚠️ Notes & Limitations
 
-- The web app loads `fraud_model.keras` and `scaler.pkl` from its working directory. Run the commands from inside `FraudDetection/`.
-- The transaction history is held in memory and is reset when the Flask process restarts.
-- The app is configured with Flask debug mode for local development. Do not use that setting for a public production deployment.
-- Predictions depend on the quality and representativeness of the training data. Do not use this demo to make real financial decisions.
+- 📂 The web app loads `fraud_model.keras` and `scaler.pkl` from its working directory. Run the commands from inside `FraudDetection/`.
+- 🧾 The transaction history is held in memory and is reset when the Flask process restarts.
+- 🔒 The app is configured with Flask debug mode for local development. Do not use that setting for a public production deployment.
+- 🧪 Predictions depend on the quality and representativeness of the training data. Do not use this demo to make real financial decisions.
 
-## License
+## 📜 License
 
-This project is distributed under the MIT License. See [LICENSE](LICENSE).
+This project is distributed under the **MIT License**. See [LICENSE](LICENSE).
+
+---
+
+<div align="center">
+
+### 💡 Turning data into smarter fraud detection. 🛡️
+
+⭐ If you find this project interesting, feel free to explore the code and learn from it!
+
+</div>
